@@ -1,32 +1,36 @@
-# JobConnect 🚀 – 100% Dynamic MERN Stack Job Portal
+# JobConnect 🚀 – Dynamic MERN Stack Job Portal
 
-A professional, full-featured multi-role Job Portal website built with the **MERN Stack** (MongoDB, Express.js, React, Node.js) and styled with modern **Tailwind CSS** and **Lucide Icons**.
+A full-stack, multi-role Job Portal built with the **MERN Stack (MongoDB, Express.js, React, Node.js)**, **Tailwind CSS**, and **Lucide Icons**, supporting end-to-end hiring workflows across Job Seekers, Recruiters, and Super Admins.
+
+🔗 **Live Demo:** [jobconnect-portal-m6nc.vercel.app](https://jobconnect-portal-m6nc.vercel.app/)  
+> **Tip for Reviewers:** Use the **1-click demo login buttons** on the Login page to test the **Job Seeker**, **Recruiter**, and **Super Admin** dashboards instantly without typing credentials. *(The backend is hosted on Render's free tier, so the first API request may take ~30–50 seconds to wake up.)*
 
 ---
 
 ## 🌟 Key Highlights & Features
 
-- **Multi-Role System (3 User Roles)**:
-  - 👤 **Job Seeker**: Dynamic profile, resume PDF upload, search & multi-filter jobs, 1-click apply with cover note, track application lifecycle status (*Applied ➔ Under Review ➔ Shortlisted ➔ Interview Scheduled ➔ Accepted/Rejected*), join interview meeting links, save/bookmark jobs.
-  - 💼 **Recruiter / Employer**: Company profile management with logo, post new positions with requirements & salary, applicant review pipeline with resume preview, 1-click candidate shortlisting/rejection, and schedule interviews with Google Meet/Zoom links and candidate notification.
-  - 🛡️ **Super Admin**: Platform overview analytics (total seekers, recruiters, companies, applications, interview metrics), user management (search, filter, block/unblock, delete), job moderation (mark featured, delete), company verification (grant/revoke verified badge).
-- **100% Dynamic Architecture**:
-  - No fake hardcoded data on frontend. Every card, stat, filter, application status, and notification communicates directly with the MongoDB database via Express REST APIs.
-  - Quick 1-click test login buttons on the login screen for instantaneous testing without typing.
+### 🎭 Multi-Role System (RBAC — 3 User Roles)
+- **👤 Job Seeker:** Dynamic profile with PDF resume upload, multi-filter job search, 1-click apply with cover note, live application lifecycle tracking (`Applied ➔ Under Review ➔ Shortlisted ➔ Interview Scheduled ➔ Accepted/Rejected`), interview meeting links, and saved/bookmarked jobs.
+- **💼 Recruiter / Employer:** Company profile management with logo, post jobs with requirements and salary ranges, applicant review pipeline with resume preview, 1-click candidate shortlisting/rejection, and interview scheduling with Google Meet/Zoom links and in-app candidate notifications.
+- **🛡️ Super Admin:** Platform analytics (seekers, recruiters, companies, applications, interview metrics), user management (search, filter, block/unblock, delete), job moderation (feature/delete listings), and company verification badges.
+
+### ⚡ End-to-End Dynamic Architecture
+- Every listing, stat, filter, application status, and notification is persisted in **MongoDB** via **Express REST APIs** with JWT authentication and role-based access control (`RBAC`).
+- Instant **1-click test login** buttons on the login screen for quick evaluation across all roles.
 
 ---
 
 ## 📁 Project Structure
 
-```
+```text
 jobconnect-portal/
 ├── backend/
 │   ├── config/
-│   │   └── db.js                 # MongoDB connection (Atlas Cloud & Local support)
+│   │   └── db.js                    # MongoDB connection (Atlas Cloud & local support)
 │   ├── controllers/
 │   │   ├── adminController.js       # Admin platform statistics and moderation
-│   │   ├── applicationController.js # Dynamic application lifecycle & interviews
-│   │   ├── authController.js        # JWT registration, login, role check
+│   │   ├── applicationController.js # Application lifecycle & interview scheduling
+│   │   ├── authController.js        # JWT registration, login, and role checks
 │   │   ├── companyController.js     # Company profile & directory
 │   │   ├── jobController.js         # Multi-filter search & job CRUD
 │   │   └── profileController.js     # Candidate profile, skills & resume uploads
@@ -44,7 +48,7 @@ jobconnect-portal/
 │   │   └── User.js                  # User authentication schema
 │   ├── routes/
 │   ├── seed/
-│   │   └── seedData.js              # Rich demo database seeder
+│   │   └── seedData.js              # Demo database seeder
 │   ├── server.js                    # Express app entrypoint
 │   ├── .env.example
 │   └── package.json
@@ -53,8 +57,8 @@ jobconnect-portal/
 │   ├── src/
 │   │   ├── components/
 │   │   │   └── common/
-│   │   │       ├── Footer.jsx       # Modern tech footer
-│   │   │       ├── JobCard.jsx      # Dribbble-level job listing card
+│   │   │       ├── Footer.jsx       # Footer component
+│   │   │       ├── JobCard.jsx      # Job listing card
 │   │   │       ├── Modal.jsx        # Accessible dialog modal
 │   │   │       ├── Navbar.jsx       # Dynamic navigation with role badges
 │   │   │       └── Toast.jsx        # Notification alert banners
@@ -68,7 +72,7 @@ jobconnect-portal/
 │   │   │   ├── seeker/
 │   │   │   │   └── SeekerDashboard.jsx
 │   │   │   ├── Companies.jsx        # Verified hiring companies directory
-│   │   │   ├── Home.jsx             # High-converting landing page & search
+│   │   │   ├── Home.jsx             # Landing page & quick search
 │   │   │   ├── JobDetail.jsx        # Detailed job view & application modal
 │   │   │   ├── Jobs.jsx             # Dynamic multi-filter search feed
 │   │   │   ├── Login.jsx            # Sign in with 1-click demo logins
@@ -89,10 +93,7 @@ jobconnect-portal/
 
 ## 🛠️ Technology Stack
 
-- **Frontend**: React.js, Vite, Tailwind CSS, Lucide Icons, Axios, React Router
-- **Backend**: Node.js, Express.js, JWT Authentication, bcryptjs, Multer
-- **Database**: MongoDB Atlas Cloud
-- **Deployment**: Vercel (Frontend), Render (Backend API)
-
-
-
+- **Frontend:** React.js, Vite, Tailwind CSS, Lucide Icons, Axios, React Router
+- **Backend:** Node.js, Express.js, JWT Authentication, bcryptjs, Multer
+- **Database:** MongoDB Atlas Cloud
+- **Deployment:** Vercel (Frontend), Render (Backend API)
